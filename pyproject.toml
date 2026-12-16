@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netpulse"
+version = "0.1.0"
+description = "Defensive DNS & network flow anomaly inspector (offline log analysis)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "NetPulse Contributors"}]
+keywords = ["dns", "security", "blue-team", "anomaly-detection", "telemetry", "defensive"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Security",
+  "Intended Audience :: Information Technology",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+netpulse = "netpulse.cli:main"
+
+[tool.setuptools]
+packages = ["netpulse", "netpulse.core", "netpulse.parsers", "netpulse.reporters"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
